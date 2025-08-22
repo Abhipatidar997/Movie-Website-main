@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Flix</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/grid.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+ <style>
+  :root {
+    --main-color: #1f83ed;
+    --body-bg: #121212;
+    --box-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --input-bg: #2a2a2a;
+    --border-radius: 14px;
+    --transition: 0.3s ease;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 1rem;
+    overflow: hidden;
+  }
+
+  .login-box {
+    background-color: var(--box-bg);
+    width: 80%;
+    max-width: 850px;
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(147, 219, 221, 0.6);
+    animation: slideIn 0.5s ease-out forwards;
+    transform: translateY(60px);
+    opacity: 0;
+  }
+
+  .login-box h2 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 2rem 1.25rem;
+    margin-top: 2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 1.1rem;
+    transition: var(--transition);
+    animation: fadeIn 0.4s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+  }
+
+  .login-box input:focus {
+    outline: 2px solid var(--main-color);
+    background-color: #333;
+    box-shadow: 0 0 10px var(--main-color);
+  }
+
+  .login-box button {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--main-color);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color var(--transition);
+    animation: fadeIn 0.4s ease forwards;
+    animation-delay: 0.7s;
+    opacity: 0;
+  }
+
+  .login-box button:hover {
+    background-color: #105fc3;
+    transform: scale(1.03);
+  }
+
+  .show-pass {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    animation: fadeIn 0.3s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+  }
+
+  .show-pass input[type="checkbox"] {
+    margin-right: 0.6rem;
+    transform: scale(1.2);
+  }
+
+  .login-box .links {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    animation: fadeIn 0.4s ease forwards;
+    animation-delay: 0.8s;
+    opacity: 0;
+  }
+
+  .login-box .links a {
+    color: var(--main-color);
+    text-decoration: none;
+  }
+
+  .login-box .links a:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(80px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 💻 Desktop screens (already default) */
+
+  /* 📱 Mobile screens */
+  @media (max-width: 600px) {
+    .login-box {
+      padding: 1.5rem;
+      max-width: 95%;
+    }
+
+    .login-box h2 {
+      font-size: 1.7rem;
+    }
+
+    .login-box input,
+    .login-box button {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Login to Flix</h2>
+    <form>
+      <input type="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+
+      <div class="show-pass">
+        <input type="checkbox" id="togglePass" />
+        <label for="togglePass">Show Password</label>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="links">
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('togglePass').addEventListener('change', function () {
+      const pass = document.getElementById('password');
+      pass.type = this.checked ? 'text' : 'password';
+    });
+  </script>
+
+</body>
+</html>
